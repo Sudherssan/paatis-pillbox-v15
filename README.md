@@ -11,7 +11,7 @@ Paati's Pillbox is a web application with separate patient and caregiver experie
 - **Patient experience:** View medication schedules and interact with dose reminders through a simplified interface.
 - **Caregiver experience:** Review patient-related information through a dedicated dashboard.
 - **Prescription assistance:** Browser-side OCR is available in the prescription workflow; a separate authenticated backend OCR endpoint is also present.
-- **Multilingual voice assistance:** On-demand audio reminders are supported through a server-side integration, with Tamil and English intended for the reminder experience.
+- **Multilingual voice assistance:** On-demand ElevenLabs text-to-speech reminders are supported through a secure server-side integration, with Tamil and English voice paths.
 - **Installable web experience:** The frontend includes Progressive Web App (PWA) functionality.
 
 ## The problem
@@ -191,7 +191,7 @@ The following distinctions are important when evaluating the project:
 | Cross-device synchronization | **Not complete.** Browser-local demo data does not sync between devices |
 | Browser-side prescription OCR | Present in the prescription workflow; results must be checked against the original prescription |
 | Backend OCR | Gemini-powered endpoint is present; requires a valid Supabase-authenticated request and configured Gemini credentials |
-| Voice reminders | On-demand audio generation/playback while the application is in use; requires valid service configuration |
+| Voice reminders | On-demand ElevenLabs audio generation and playback while the application is in use; requires valid service configuration |
 | Background notifications | Not guaranteed when the browser or application is closed; foreground schedule processing is not a substitute for a hosted push-notification system |
 
 ### Important notes
