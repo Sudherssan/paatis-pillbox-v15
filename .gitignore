@@ -1,0 +1,23 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+**/.next/
+**/out/
+**/dist/
+**/build/
+**/coverage/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Tooling
+.vercel/
+.turbo/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

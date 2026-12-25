@@ -1,0 +1,12 @@
+PAATI'S PILLBOX — V7 VALIDATION REPORT
+
+Automated checks:
+- PWA/privacy validation: PASS
+- Schedule engine tests: 5 passed, 0 failed
+- Service worker syntax: pending final packaging check
+- TypeScript/TSX transpile syntax scan: pending final packaging check
+- ZIP integrity: pending final packaging check
+
+V7 adds authenticated backend read/hydration and polling refresh. Full Next.js build, dependency-backed type-check, live Supabase integration, backend CRUD round-trip, OCR, push delivery, and two-device synchronization have NOT been verified in this environment.
+
+Important: V7 context write handlers remain local-demo operations. Backend API mutation methods are exposed but not yet wired to all UI workflows. Realtime subscriptions are not implemented; refresh uses visible-tab polling.

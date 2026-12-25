@@ -1,0 +1,32 @@
+PAATI'S PILLBOX — INTEGRATION STATUS
+
+CURRENT BUILD
+- Frontend and Express backend are kept in one monorepo and remain independently runnable.
+- Existing UI demo authentication and localStorage data flow are preserved.
+- Backend includes Supabase-authenticated APIs for auth, patient profiles, medicines, doses, OCR, and a dashboard summary.
+- A typed frontend API client is available at src/lib/backend-api.ts.
+- Caregiver-to-patient linking uses one-time, 24-hour invitation codes. Only a SHA-256 hash is stored in Supabase.
+- The SQL schema includes role-escalation protection, caregiver-only write policies, RLS, one-time invite RPCs, dose confirmation guard trigger, and Realtime publication for medicine and dose changes.
+- Settings page can check the backend health endpoint through a same-origin Next.js route.
+
+IMPORTANT LIMITATIONS
+- Existing demo pages are NOT switched to the new backend API client yet. They still use browser-local demo data.
+- Demo localStorage does not synchronize between devices or browsers.
+- Real shared caregiver/patient data requires applying backend/supabase/schema.sql, provisioning real caregiver and patient Supabase accounts, accepting an invite, and wiring the UI data context to backendApi.
+- ElevenLabs requires ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID. Gemini OCR requires GEMINI_API_KEY.
+- Background push notifications require a deployed notification worker/provider; in-app reminders alone are not background push.
+
+VALIDATION PERFORMED IN THIS BUILD
+- TypeScript/TSX transpile syntax check: 51 files, 0 syntax diagnostics.
+- Full backend tsc build: NOT verified; npm dependency installation timed out and the partial node_modules directory is incomplete.
+- Full Next.js production build: NOT verified in this environment.
+- Supabase SQL: prepared but NOT executed against a live project.
+- Live API/Auth/OCR/ElevenLabs: NOT tested because no user credentials or live services are available.
+
+NEXT STEPS
+1. Apply backend/supabase/schema.sql in Supabase SQL Editor.
+2. Configure backend/.env and frontend/.env.local.
+3. Run npm install from backend and frontend.
+4. Run backend smoke test with backend running: npm run smoke from backend/.
+5. Connect login/register pages and AppContext to backendApi before enabling production mode.
+6. Test caregiver invite acceptance, medicine creation, patient dose confirmation, and caregiver refresh on two separate devices.

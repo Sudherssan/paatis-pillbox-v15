@@ -1,0 +1,24 @@
+PAATI'S PILLBOX V9 VALIDATION
+
+Implemented:
+- Patient create/update/delete backend branches in AppContext.
+- Patient invite generation and acceptance API methods exposed through AppContext.
+- Caregiver patient-management page connected to AppContext patient records and operations.
+- One-time invite code display/copy UI.
+- Patient invitation acceptance page at /patient/link.
+- Supabase browser Realtime client and subscriptions for patients, medicines, and dose_logs.
+- Supabase Realtime publication migration addition for patients.
+
+Checks run:
+- Schedule tests: 5/5 passed.
+- PWA check: passed (3 manifest icons, 7 required assets, privacy/offline checks).
+- TypeScript transpile syntax scan: 37 frontend TS/TSX files, 0 syntax errors.
+
+Checks not completed:
+- Full TypeScript typecheck: blocked by incomplete/missing node_modules type packages (including React and Node typings).
+- Next production build: not run.
+- Live Supabase API, invite RPC, RLS, and Realtime: not run; no target project credentials were configured.
+- Two-device caregiver/patient acceptance and dose-sync test: not run.
+- OCR and ElevenLabs live calls: not re-tested in this version.
+
+Do not treat this report as production certification.

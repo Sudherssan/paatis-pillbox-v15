@@ -1,0 +1,20 @@
+V14 validation report
+
+Implemented: distinct Tamil/English voice IDs, language selection passed from patient dashboard, backend language validation, configuration health check updated, documentation and env example updated.
+
+Passed:
+- Schedule engine: 5/5
+- PWA checks: passed
+- ZIP integrity: passed after packaging
+
+Not completed:
+- Backend TypeScript check/build: blocked by incomplete local node_modules type definitions (TS2688 for Express/Node types).
+- Frontend TypeScript check: blocked by incomplete local node_modules type definitions (TS2688 for React/Node/d3 types).
+- Live ElevenLabs API/audio test: not run because the user's API key is stored only on their computer and is not available in this environment.
+- Browser playback, live Supabase and two-device tests: not run.
+
+Required local backend/.env:
+ELEVENLABS_API_KEY=<your key>
+ELEVENLABS_TAMIL_VOICE_ID=lvqEOEQnawPxd8jBjJaI
+ELEVENLABS_ENGLISH_VOICE_ID=q6sKOYt93PwHufxlI93W
+ELEVENLABS_MODEL_ID=eleven_multilingual_v2

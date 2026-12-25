@@ -1,0 +1,16 @@
+V15 TEST REPORT
+
+PASSED
+- PWA check: passed (manifest icons, required assets, privacy/offline checks).
+- Schedule engine: 5/5 tests passed.
+- TypeScript/TSX syntax transpilation: 58 files checked, zero syntax diagnostics.
+- ZIP source archive was readable and extracted successfully.
+
+NOT VERIFIED
+- Backend TypeScript typecheck/build: blocked because npm dependencies could not be installed (registry fetch timed out; offline cache missing packages).
+- Frontend TypeScript typecheck/Next.js production build: blocked by missing Next.js/React dependencies.
+- Live ElevenLabs audio: requires the user's API key and voices to be API-eligible. The code now reports paid_plan_required distinctly, but no live request was made here.
+- Supabase authentication/database, Gemini OCR, two-device sync and deployed Vercel behavior: require the user's external credentials and runtime.
+
+KNOWN SCOPE LIMITATION
+- This patch fixes the voice integration path and provider diagnostics. It does not claim that every UI screen has been migrated from demo/localStorage to backend-backed live data.

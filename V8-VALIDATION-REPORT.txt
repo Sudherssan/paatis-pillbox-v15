@@ -1,0 +1,31 @@
+PAATI'S PILLBOX — V8 VALIDATION REPORT
+
+Implemented:
+- Authenticated backend medicine create/update/delete in AppContext.
+- Authenticated backend dose confirmation in AppContext.
+- Frontend form/card await backend writes before showing success.
+- Demo mode retains local service behavior.
+- Backend mode avoids writing medicine/dose mutations into demo localStorage.
+- Typed API-to-UI mapping helpers.
+- V8 integration and setup guide.
+
+Validation:
+- Source archive extracted successfully.
+- Schedule engine tests: PASS (5/5). PWA/privacy checks: PASS.
+- Dependency-backed TypeScript build: NOT verified (npm ci timed out in this environment).
+- Live Supabase, ElevenLabs, Gemini OCR, Vercel deployment, and two-device tests: NOT verified.
+- No Supabase/Vercel project for this app was returned by the connected account project listings; no remote resources were changed.
+
+Important remaining work:
+- Complete patient CRUD and invitation UI integration.
+- Generate/roll forward backend dose schedules safely with an idempotency constraint.
+- Replace 30-second polling with Supabase Realtime subscriptions.
+- Add end-to-end browser tests using Playwright.
+- Verify full deployment and real caregiver/patient workflow with configured credentials.
+
+Safety:
+- OCR output must be manually checked before it is used as a medication schedule.
+
+Additional integration discovery:
+- ElevenLabs voice directory queried for calm female English/Tamil options; an Indian-English candidate was found, but Tamil-native capability is not verified. No paid generation was triggered.
+- Connected Supabase project list, Vercel projects filtered for Paati, and Runway Dev project list returned no matching projects. No cloud deployment/database was changed.

@@ -1,0 +1,17 @@
+PAATI'S PILLBOX — V10 VALIDATION
+
+Changes:
+- Added authenticated POST /api/doses/generate.
+- Generates up to 14 days from caregiver-approved medicine time strings.
+- Respects start_date/end_date and browser timezone offset.
+- Skips as-needed and unconfigured frequency records.
+- Added unique index on dose_logs(medicine_id, scheduled_at).
+- Dose creation now preserves existing rows/status on repeated requests.
+- DoseAutomation calls backend schedule top-up for caregiver sessions; demo mode remains local.
+- Added V10 migration and setup guide.
+
+Validation to run in this environment:
+- Schedule-engine tests: pending execution below.
+- PWA checks: pending execution below.
+- Full backend/frontend typecheck/build: not claimed unless run successfully.
+- Live Supabase/RLS/Realtime and two-device verification: not performed.

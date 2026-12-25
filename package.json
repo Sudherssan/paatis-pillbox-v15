@@ -1,0 +1,22 @@
+{
+  "name": "paatis-pillbox-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paati's Pillbox frontend and backend workspace",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "build:all": "npm run build:backend && npm run build:frontend",
+    "smoke:backend": "npm --prefix backend run smoke",
+    "check:pwa": "npm --prefix frontend run check:pwa",
+    "test:schedule": "npm --prefix frontend run test:schedule",
+    "check:all": "npm run check:pwa && npm run test:schedule"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

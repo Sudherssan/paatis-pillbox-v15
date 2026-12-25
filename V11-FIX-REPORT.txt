@@ -1,0 +1,33 @@
+PAATI'S PILLBOX V11 - RUNTIME FIX REPORT
+
+Issue reported:
+- /dashboard/patients crashed with ReferenceError: resetDemo is not defined.
+- Next.js then reported that route validation could not complete because the target segment failed to render.
+
+Root cause:
+- The PatientsPage rendered a Reset demo button with onClick={resetDemo}, but no resetDemo function existed in that component or its imports.
+- The route validation message was a downstream consequence of the render-time ReferenceError, not a separate route configuration problem.
+
+Fix:
+- Removed the broken Reset demo button from the patient-management page.
+- Removed the now-unused RefreshCw icon import.
+- Did not add a browser-only reset implementation that could mislead backend users or erase real records.
+
+Validation performed:
+- npm run test:schedule: PASS (5/5 tests).
+- npm run check:pwa: PASS.
+- TypeScript/TSX transpile syntax scan: 37 source files, 0 syntax errors.
+- Regression check: PASS; no resetDemo reference remains in PatientsPage.
+- ZIP integrity: to be checked after packaging.
+
+Not verified:
+- npm ci timed out in this environment.
+- Full `npx tsc --noEmit` and `npm run build` could not be run without installed project dependencies.
+- Live Supabase authentication, backend connectivity, and browser runtime smoke test were not available here.
+
+After extracting V11, run:
+  cd frontend
+  npm ci
+  npm run dev
+
+Then open /dashboard/patients. The route should render without the resetDemo ReferenceError. If a different error appears, share the full first error and call stack.

@@ -1,0 +1,17 @@
+PAATI'S PILLBOX — CAREGIVER / PATIENT MEDICINE INTEGRATION
+
+Changes:
+1. Caregiver medicine management now reads and writes the same shared app data store (src/lib/storage.ts) as AppContext.
+2. The patient dashboard no longer displays a hard-coded INITIAL_MEDICINES array.
+3. Patient dashboard loads medicines from the shared app data and filters them to the logged-in patient's profile.
+4. Patient dashboard subscribes to same-tab and other-tab storage updates, so a medicine added by the caregiver appears without manually refreshing.
+5. Medicine add/edit/delete operations in caregiver medicine management update the shared store.
+
+Run:
+  npm install
+  npm run dev
+
+Important:
+- This is browser localStorage synchronization. It works between caregiver and patient pages/tabs in the same browser profile.
+- It does NOT synchronize across separate phones/computers or different browser profiles. That requires a shared backend/database such as Supabase.
+- Medicine details must be entered exactly as prescribed and reviewed by a caregiver/health professional.

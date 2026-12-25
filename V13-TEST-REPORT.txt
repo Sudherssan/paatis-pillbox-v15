@@ -1,0 +1,16 @@
+V13 validation report
+
+Implemented: Express ElevenLabs endpoint, backend-only secrets, request size validation, per-IP rate limit, provider timeout/error handling, audio/mpeg response, patient medicine-card AI voice controls in Tamil/English, audio stop/cleanup, health integration status.
+
+Passed:
+- Schedule engine tests: 5/5
+- PWA checks: passed
+- ZIP integrity: to be checked after packaging
+
+Not completed:
+- Full frontend TypeScript check: blocked by incomplete frontend node_modules type packages (missing @types/node, @types/react, @types/react-dom, d3-* and other definitions).
+- Backend npm ci timed out; backend typecheck/build not run.
+- No live ElevenLabs request (credentials are user-provided and unavailable here).
+- No live Supabase, browser, two-device, or deployment test.
+
+Configuration: backend/.env must contain ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID. frontend/.env.local must contain NEXT_PUBLIC_BACKEND_URL=http://localhost:5000.
