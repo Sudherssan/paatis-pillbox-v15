@@ -28,7 +28,7 @@ The application is a software demonstration, not a medical device or a replaceme
 | Caregiver dashboard | Caregiver-oriented patient management views |
 | Medication scheduling | Schedule engine and foreground dose processing |
 | Prescription assistance | Browser-side Tesseract OCR; separate Gemini-powered backend OCR route |
-| Voice reminders | On-demand text-to-speech audio through a server-side integration |
+| Voice reminders | On-demand ElevenLabs text-to-speech audio through a server-side integration |
 | Language support | Tamil and English voice-reminder paths |
 | Authentication foundation | Demo authentication and an optional backend/Supabase authentication path |
 | Backend APIs | Express routes for authentication, patients, medicines, doses and OCR |
@@ -45,8 +45,22 @@ Feature availability depends on the selected mode and configuration. See [Integr
 | Backend | Node.js, Express, TypeScript |
 | Database and authentication foundation | Supabase Auth and PostgreSQL |
 | OCR | Tesseract.js in the browser; Gemini-powered backend endpoint |
-| Voice | AI-powered text-to-speech through a server-side integration; browser speech capabilities |
+| Voice | ElevenLabs Text-to-Speech API; browser speech capabilities |
 | Application delivery | Progressive Web App (PWA) |
+
+## ElevenLabs Voice Integration
+
+Paati's Pillbox uses **ElevenLabs Text-to-Speech** to generate audio reminders for patients.
+
+- Supports Tamil and English voice paths.
+- Generates audio on demand through a server-side integration.
+- The patient interface can play the generated audio while the application is in use.
+- The ElevenLabs API key is kept on the server and is not exposed to the browser.
+- Voice generation requires valid ElevenLabs service configuration.
+
+The voice feature is intended to make medication reminders more accessible, particularly for older adults who may find text-based instructions difficult to follow.
+
+**Note:** Voice playback is on demand. It does not guarantee scheduled background notifications when the application or browser is closed.
 
 ## Architecture overview
 
@@ -57,7 +71,7 @@ flowchart TD
     U[Patient or caregiver] --> FE[Next.js frontend]
     FE --> DEMO[Demo mode and browser-local data]
     FE --> PROXY[Next.js voice API route]
-    PROXY --> VOICE[Backend voice service]
+    PROXY --> VOICE[ElevenLabs voice service]
     FE --> API[Express API]
     API --> AUTH[Supabase Auth]
     API --> DB[Supabase PostgreSQL]
@@ -233,8 +247,4 @@ Some documentation files may be added or expanded as the project evolves. The RE
 
 ## Contributing
 
-Contributions and suggestions are welcome. For changes involving authentication, medication data, OCR or reminders, include the relevant test steps and clearly document any new integration requirements.
-
-## License
-
-No license is currently specified. Unless a license is added to this repository, the code is not automatically granted permission for reuse, modification or redistribution.
+Contributions, suggestions and improvements are welcome. Please open an issue to discuss significant changes before submitting a pull request.
